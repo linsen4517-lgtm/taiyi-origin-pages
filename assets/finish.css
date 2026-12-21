@@ -21,7 +21,7 @@
 .sequence .device img{max-height:360px;width:auto}
 .sequence .device figcaption{font-size:.76rem}
 .sequence .device img[src*="watch-"]{max-width:146px}
-.product-film{background:linear-gradient(90deg,#031a2cdc,transparent),url('/assets/media/ridge.jpg') center 55%/cover;padding:clamp(2rem,8vw,8rem) 6%;color:white}
+.product-film{background:linear-gradient(90deg,#031a2cdc,transparent),url('/assets/brand/shallows.jpg') center 55%/cover;padding:clamp(2rem,8vw,8rem) 6%;color:white}
 .inside .product-film p{color:white;max-width:25rem}
 .inside .product-film h2{font-size:clamp(2.1rem,4vw,4rem);max-width:8em;text-wrap:balance}
 .path-photo{margin:2.5rem 0}
