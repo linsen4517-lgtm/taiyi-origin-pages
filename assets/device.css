@@ -1,0 +1,20 @@
+/* A capture is the display. Paint the bezel outside its intrinsic pixel box. */
+body .hardware[src] {
+ display:block; aspect-ratio:auto!important; height:auto; object-fit:contain;
+ border:0!important; padding:0;outline:none!important;
+ border-radius:14% / 6.45%!important;
+ --rim:clamp(4px,.49vw,8px);
+ box-shadow:0 0 0 var(--rim) #101318,0 0 0 calc(var(--rim) + 1px) #727980,
+ 0 0 0 calc(var(--rim) + 2px) #b7bec5,0 0 0 calc(var(--rim) + 3px) #575f68,
+ 0 16px 36px #0f223638!important;
+}
+body .hardware[src*="watch-"]{border-radius:25% / 21%!important;--rim:clamp(5px,.63vw,10px)}
+.inside .device a:has(.hardware){overflow:visible;max-height:none;height:auto}
+.inside .device a img.hardware[src]{transform:none;max-height:none;width:min(88%,270px);margin:12px auto 20px}
+.inside .device a img.hardware[src*="watch-"]{width:min(85%,168px)}
+.inside .sequence .device a img.hardware[src]{width:min(80%,158px)}
+.inside .sequence .device a img.hardware[src*="watch-"]{width:min(80%,130px)}
+.inside .release .device a img.hardware[src]{width:min(82%,172px)}
+.inside .spread .device a:has(.hardware),.inside .release .device a:has(.hardware){height:auto;max-height:none;overflow:visible}
+.home .pair img.hardware:first-child{width:72%}
+.home .pair img.hardware:last-child{width:34%}
