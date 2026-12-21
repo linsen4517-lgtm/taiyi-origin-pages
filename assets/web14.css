@@ -1,0 +1,16 @@
+.play14,.history14{padding:clamp(64px,8vw,124px) 0;margin:auto;width:min(100%,1100px)}
+.play14 h1,.history14 h1{font:500 clamp(42px,6vw,82px)/1.2 system-ui;margin:.3em 0}
+.play14 p,.history14 p,.essay14 article p{line-height:1.85;max-width:72ch}
+.play14 iframe{display:block;width:100%;height:min(920px,90svh);min-height:620px;border:0;background:#daebf4;border-radius:22px;margin-top:28px}
+.history14 article{display:grid;grid-template-columns:30% 1fr;align-items:baseline;border-top:1px solid #8398a866;padding:20px 0}
+.history14 h2{margin:48px 0 22px}.history14 article p{margin:0}
+main.essay14 .prose13{display:grid;grid-template-columns:32% 1fr;column-gap:6%;max-width:none;width:100%;margin:5vw 0}
+.essay14 article>*{grid-column:2}.essay14 article h2{grid-column:1;grid-row:auto;margin:0;align-self:start}.essay14 article h2+p{margin-top:0}
+.routes13 .providers14{background:none;padding:0;color:inherit;border:0;word-break:normal}
+.routes13 .providers14 summary{cursor:pointer;color:inherit;padding:0;font:inherit}
+.routes13 .providers14 a,.routes13 .providers14 p{display:block;font:400 15px/1.6 system-ui;margin:12px 0;overflow-wrap:anywhere;color:inherit}
+.routes13 .providers14 a{text-decoration:underline;text-underline-offset:4px}
+html:lang(en) :is(h1,h2,h3,button,p,a,span,summary,td,th){overflow-wrap:anywhere;word-break:normal}
+html:lang(en) .lead h1{font-size:clamp(38px,5vw,84px);line-height:1.07}
+html:lang(en) .site-header nav a{font-size:14px;white-space:nowrap}
+@media(max-width:760px){main.essay14 .prose13,.history14 article{display:block}.essay14 article h2{margin:38px 0 12px}.history14 article p{margin-top:10px}.play14 iframe{height:86svh}}
