@@ -5,15 +5,11 @@ const en=document.documentElement.lang==='en';
 async function refresh(){
  if(document.hidden)return;
  try{
- const response=await fetch('/releases.json',{cache:'no-cache'});
+ const response=await fetch(location.pathname,{cache:"no-cache"});
  if(!response.ok)return;
- const data=await response.json();
- if(!data.length||data.length<list.children.length)return;
- const items=data.map(row=>{
- const el=document.createElement('article'),title=document.createElement('strong'),body=document.createElement('p');
- title.textContent=row[1]+' · Build '+row[0];body.textContent=row[en?3:2];el.append(title,body);return el});
- if(items.every((el,i)=>el.textContent===list.children[i]?.textContent))return;
- list.replaceChildren(...items);document.querySelector('#total14').textContent=data.length+(en?' documented builds':' 条构建记录')
+ const doc=new DOMParser().parseFromString(await response.text(),"text/html");
+ const fresh=doc.querySelector("#rows14");
+ if(fresh?.querySelector(".ver15")&&fresh.textContent!==list.textContent){list.replaceChildren(...fresh.children);document.querySelector("#total14").textContent=doc.querySelector("#total14").textContent}
  }catch{}
 }
 refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh)

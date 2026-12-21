@@ -14,3 +14,7 @@ html:lang(en) :is(h1,h2,h3,button,p,a,span,summary,td,th){overflow-wrap:anywhere
 html:lang(en) .lead h1{font-size:clamp(38px,5vw,84px);line-height:1.07}
 html:lang(en) .site-header nav a{font-size:14px;white-space:nowrap}
 @media(max-width:760px){main.essay14 .prose13,.history14 article{display:block}.essay14 article h2{margin:38px 0 12px}.history14 article p{margin-top:10px}.play14 iframe{height:86svh}}
+.history14 #rows14 .ver15{margin:2.4em 0 .6em;font:550 clamp(26px,4vw,42px)/1.25 system-ui}
+.history14 article ol{margin:0;padding-left:1.5em;line-height:1.8;list-style:decimal}
+.history14 li+li{margin-top:.55em}.history14 li::marker{color:#507186;font-weight:600}
+@media(max-width:760px){.history14 article ol{margin-top:14px}}
