@@ -17,7 +17,7 @@ for(const group of document.querySelectorAll('.story12')){
 }
 const copy=document.querySelector('#copy12')
 if(copy)copy.onclick=async()=>{
- try{await navigator.clipboard.writeText(document.querySelector('#report12').textContent);copy.textContent='Copied，Paste into Notes'}
+ try{await navigator.clipboard.writeText(document.querySelector('#report12').textContent);copy.textContent='Copied. Paste into Notes.'}
  catch{copy.textContent='Select and copy the template above'}
 }
 const motion12=document.querySelector('.international .motion')

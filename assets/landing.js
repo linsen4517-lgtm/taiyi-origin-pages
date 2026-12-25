@@ -12,10 +12,17 @@ picker(".gallery .picker", active => {
 });
 const viewer = find("dialog");
 document.querySelectorAll(".zoom").forEach(link => link.addEventListener("click", event => {
+  if (!viewer?.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  viewer.querySelector("img").src = link.href;
+  const image = viewer.querySelector("img");
+  const source = link.closest(".showcase")?.querySelector("img");
+  image.alt = source?.alt || link.textContent;
+  image.src = link.href;
+  viewer.classList.remove("magnified");
   viewer.showModal();
 }));
 viewer?.addEventListener("click", event => {
-  if (event.target !== viewer.querySelector("img")) viewer.close();
+  if (event.target.tagName !== "IMG") return viewer.close();
+  viewer.classList.toggle("magnified");
+  viewer.scrollTop = 0;
 });

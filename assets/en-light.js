@@ -58,10 +58,10 @@ void main(){
  float gleam=smoothstep(.8,4.3,caustic);
  vec3 deep=vec3(.22,.49,.67)*(glow*.60+.075*haze)*edge;
  vec3 vein=vec3(.69,.87,1.)*mask*(.045+.58*gleam);
- result=vec4(deep+vein,1.);
+ vec3 c=deep+vein; result=vec4(c,max(c.r,max(c.g,c.b)));
 }`;
 function shader(){
- const g=lamp.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'});
+ const g=lamp.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,powerPreference:'low-power'});
  if(!g)return null;
  const prog=g.createProgram();
  for(const [type,source] of [[g.VERTEX_SHADER,vertex],[g.FRAGMENT_SHADER,fragment]]){
@@ -76,7 +76,7 @@ function shader(){
  buf.getContext('2d').drawImage(base,0,0,512,512);
  g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,buf);
  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);
- const time=g.getUniformLocation(prog,'t'),bounds=g.getUniformLocation(prog,'box');
+ lamp.style.mixBlendMode='normal';const time=g.getUniformLocation(prog,'t'),bounds=g.getUniformLocation(prog,'box');
  return (t,rect)=>{
   g.viewport(0,0,lamp.width,lamp.height);g.uniform1f(time,t*.47);
   g.uniform4fv(bounds,rect);g.drawArrays(g.TRIANGLES,0,3);
@@ -110,10 +110,12 @@ function setup(){
 }
 const field=scene.querySelector('.form canvas'),brush=field.getContext('2d');
 field.width=field.height=720;
-const dust=Array.from({length:385},()=>[Math.random()*6.28,.17+Math.random()*.31,Math.random()]);
+const dust=Array.from({length:230},()=>[Math.random()*6.28,.17+Math.random()*.31,Math.random()]);
 function resize(){
- const factor=Math.min(.78,940/scene.clientWidth,680/scene.clientHeight);
- lamp.width=Math.round(scene.clientWidth*factor);lamp.height=Math.round(scene.clientHeight*factor);
+ const factor=Math.min(.78,740/scene.clientWidth,540/scene.clientHeight);
+ const w=Math.round(scene.clientWidth*factor),h=Math.round(scene.clientHeight*factor);
+ if(lamp.width!==w)lamp.width=w;
+ if(lamp.height!==h)lamp.height=h;
  if(paint)render();
 }
 function render(){
@@ -126,8 +128,12 @@ function render(){
   brush.fillRect(360+Math.cos(a)*rad,360+Math.sin(a)*rad,1+z,1+z);
  }
 }
+// Keep the last rendered light field during active scrolling.
+let resumeAfter=0;
+window.addEventListener('scroll',()=>{resumeAfter=performance.now()+115},{passive:true});
 function tick(now){
- if(now-last>=40){seconds+=Math.min(110,now-last)*.001;last=now;render()}
+ if(now<resumeAfter){last=now;frame=requestAnimationFrame(tick);return}
+ if(now-last>=48){seconds+=Math.min(110,now-last)*.001;last=now;render()}
  frame=requestAnimationFrame(tick);
 }
 function schedule(){

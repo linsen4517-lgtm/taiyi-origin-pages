@@ -30,3 +30,5 @@
 body .doclinks>a,body .doclinks>a:visited{color:#eaf6ff}
 .inside main>.doclinks{background:none;padding:0 0 12px}.inside main>.doclinks>a,.inside main>.doclinks>a:visited{color:#17596b}
 .lang12[open]{z-index:99}
+
+@media(max-width:760px){.home.international .lead{padding-bottom:5rem}}

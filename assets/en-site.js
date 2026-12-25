@@ -11,13 +11,15 @@ if (faqFilter) {
     const words = search.value.normalize("NFKC").toLowerCase().trim().split(/\s+/);
     let count = 0;
     for (const item of items) {
-      const text = item.textContent.normalize("NFKC").toLowerCase();
+      const text = [...item.children].map(part=>part.textContent).join(' ').normalize("NFKC").toLowerCase();
       item.hidden = (category.value !== "" && category.value !== item.dataset.group) ||
-        !words.every(word => text.includes(word));
+        !words.every(word => /^(ai|asr|llm|api|byok)$/.test(word)
+          ? new RegExp('(?:^|[^a-z0-9])'+word+'(?:$|[^a-z0-9])').test(text)
+          : text.includes(word));
       if (!item.hidden) count += 1;
     }
     items.forEach(item=>{if(item.hidden)item.open=false});
-    results.textContent = count ? `Found ${count} matches` : "No matches。";
+    results.textContent = count === 1 ? "1 result" : count ? `${count} results` : "No results found.";
   }
 
   search.addEventListener("input", updateResults);
@@ -58,9 +60,9 @@ if (copy && navigator.clipboard) {
     const status = document.querySelector("[data-copy-status]");
     try {
       await navigator.clipboard.writeText(document.querySelector("#feedback-template").textContent);
-      status.textContent = "feedback模板Copied。";
+      status.textContent = "Feedback template copied.";
     } catch {
-      status.textContent = "Copy failed。Select and copy the template above。";
+      status.textContent = "Copy failed. Select and copy the template above.";
     }
   });
   copy.hidden = false;

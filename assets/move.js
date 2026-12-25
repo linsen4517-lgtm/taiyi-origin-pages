@@ -9,7 +9,7 @@ function scene(selector,action){
  if(el)map.push([el,action]);
 }
 scene('.arrival',(e,t,r)=>{
- const k=clamp(-r.top/r.height);
+ const k=clamp(-r.top/r.height);if(innerWidth>=1024)return;
  e.style.setProperty('--dive',k);
 });
 scene('.ribbon',(e,t)=>{
@@ -24,7 +24,7 @@ scene('.lab',(e,t)=>e.style.setProperty('--light',Math.round(246-227*Math.sin(Ma
 function scrub(){
  for(const [el,action] of map){
   const r=el.getBoundingClientRect();
-  if(r.top>innerHeight+160||r.bottom<-160)continue;
+  if(r.top>innerHeight||r.bottom<0)continue;
   action(el,clamp((innerHeight-r.top)/(innerHeight+r.height)),r);
  }
 }
@@ -36,8 +36,8 @@ function update(){
 // Native touch, browser history and keyboard remain independent of the wheel.
 function configure(){
  lenis?.destroy();lenis=null;
- if(!reduced.matches&&fine.matches&&window.Lenis&&!one('.prose')){
-  lenis=new Lenis({lerp:.135,smoothWheel:true,autoRaf:true,syncTouch:false,
+ if(!reduced.matches&&fine.matches&&window.Lenis&&one('.home .arrival')){
+  lenis=new Lenis({lerp:.19,smoothWheel:true,autoRaf:true,syncTouch:false,
     prevent:node=>node.matches?.('aside,dialog,textarea,select,input,[data-lenis-prevent]')});
  }
  update();
@@ -68,7 +68,7 @@ document.addEventListener('click',e=>{
 document.querySelectorAll('details>summary').forEach(s=>{
  let a;
  s.addEventListener('click',e=>{
-  if(reduced.matches||e.defaultPrevented||e.target.closest('a,button'))return;
+  if(s.closest(".toc19,.lang12")||reduced.matches||e.defaultPrevented||e.target.closest('a,button'))return;
   e.preventDefault();const d=s.parentElement;
   const from=d.offsetHeight;const open=d.dataset.closing==='yes'||!d.open;
   a?.cancel();d.dataset.closing=open?'no':'yes';d.open=true;
