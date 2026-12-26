@@ -1,0 +1,14 @@
+@media(prefers-reduced-motion:no-preference){
+ .home .arrival.dawn15 .form{animation:glow15 1.65s ease-out backwards}
+ .home .dawn15 .lead>small,.home .dawn15 .lead>h1,.home .dawn15 .lead>p,.home .dawn15 .lead>.actions{
+ animation:words15 1.18s cubic-bezier(.21,.65,.24,1) backwards}
+ .home .dawn15 .lead>small{animation-delay:.64s}
+ .home .dawn15 .lead>h1{animation-delay:1.1s}
+ .home .dawn15 .lead>p{animation-delay:1.85s}
+ .home .dawn15 .lead>.actions{animation-delay:2.2s}
+ .home .ribbon>.shown15>*{animation:words15 .85s ease-out backwards}
+ .home .ribbon>.shown15>p{animation-delay:.16s}
+ .home .folio>.shown15{animation:words15 .78s ease-out backwards}
+ @keyframes glow15{from{opacity:.08;filter:brightness(.52)}to{opacity:1;filter:brightness(1)}}
+ @keyframes words15{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+}

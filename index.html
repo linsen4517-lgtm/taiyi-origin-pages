@@ -960,8 +960,8 @@ body.manual13 .zoom12:focus-visible img{outline:3px solid #126582;outline-offset
 <script defer="" src="/assets/landing.js"></script><script defer="" src="/assets/light.js"></script>
 
 <script defer="" src="/assets/system.js"></script><script defer="" src="/assets/vendor/lenis.js"></script><script defer="" src="/assets/move.js"></script>
-<script defer="" src="/assets/web12.js"></script><script defer="" src="/assets/refine13.js"></script><script defer="" src="/assets/web14.js"></script><script defer src="/assets/reading19.js"></script></head>
-<body class="home">
+<script defer="" src="/assets/web12.js"></script><script defer="" src="/assets/refine13.js"></script><script defer="" src="/assets/web14.js"></script><script defer src="/assets/reading19.js"></script><link rel="stylesheet" href="/assets/folio.css?v=10"/><script defer src="/assets/folio.js?v=10"></script><link rel="stylesheet" href="/assets/rhythm24.css"/><link rel="stylesheet" href="/assets/arrival15.css"></head>
+<body class="home"><audio id="ocean-sound" loop preload="none" playsinline><source src="/assets/drift24.m4a?v=15" type="audio/mp4"><source src="/assets/drift24.wav?v=15" type="audio/wav"></audio><button id="sound24" type="button" hidden><span aria-hidden="true"><i></i><i></i><i></i><i></i></span><b></b></button><script src="/assets/ocean-sound.js?v=15"></script>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
 <div class="container"><a aria-label="太一 Origin 首页" class="wordmark" href="/"><img alt="" src="/assets/brand/origin-taiyi-light.svg"/></a>
@@ -972,14 +972,23 @@ body.manual13 .zoom12:focus-visible img{outline:3px solid #126582;outline-offset
 <div class="form"><img alt="太一无相本体" fetchpriority="high" src="/assets/brand/presence.jpg"/><canvas aria-hidden="true"></canvas></div>
 <div class="lead">
 <small>太一 Origin　/　个人生活记忆智能体</small><h1>上次见面，<br/>我们约好了什么？</h1>
-<p>征得同意后，用 iPhone 或 Apple Watch 主动记录。太一帮你整理经历，从一句话找回共同的往事、一路变化的想法和答应过的事。</p>
-<div class="actions"><a class="take13" href="https://testflight.apple.com/join/6jbeE5AV" rel="noreferrer">参与公测 ↗</a><a href="/demo/">体验太一 ↗</a></div>
+<p>征得大家同意后，用 iPhone 或 Apple Watch 录下对话。太一把录音转成文字，整理出人物、事件和约定。忘了答应过什么，直接问太一。</p>
+<div class="actions"><a class="take13" href="https://testflight.apple.com/join/6jbeE5AV" rel="noreferrer">参与公测 ↗</a><a href="#try24">查看设计预览 ↓</a></div>
 </div>
 <button aria-label="暂停本体动效" class="motion">Ⅱ</button>
 </section>
-<section class="ribbon"><img alt="海边的晨光" loading="lazy" decoding="async" fetchpriority="low" src="/assets/media/shore.jpg"/><div><small>生活回顾　 /　公测中</small><h2>还记得第一次<br/>一起出发吗？</h2><p>从共同经历里找到一个人，沿着时间重读你们的故事。长期记忆可以核对、更正，也可以删除。</p><a href="/origin/">认识太一 Origin ↗</a></div></section>
+<section class="ribbon"><img alt="海边的晨光" loading="lazy" decoding="async" fetchpriority="low" src="/assets/media/shore.jpg"/><div><small>生活回顾　 /　公测中</small><h2>记得和谁去的，<br/>却忘了是哪天？</h2><p>在太一里点开朋友的名字，就能从共同经历中找回那次旅行。你可以核对、更正或删除保存的记忆。</p><a href="/origin/">认识太一 Origin ↗</a></div></section>
+<section class="folio wrap" id="try24">
+ <div><small>月度回顾　 /　设计预览</small>
+ <h2>这个月，<br>我答应过什么？</h2>
+ <p>不用重听整段录音。太一帮你找出答应过的事，连同当时商量好的细节。</p></div>
+ <div class="stack"><div aria-hidden="true" class="leaves"></div>
+ <button class="turn" aria-pressed="false"><span class="rotor">
+ <span class="front side"><img src="/assets/field/1500375592092-40eb2168fd21.jpg" alt="" loading="lazy" draggable="false"><span class="caption"></span></span>
+ <span class="reverse side"></span></span></button>
+ <div class="flipTools"><button class="toggle24">翻到背面</button></div><div class="flips"><button aria-label="上一张">←</button><div class="dots24"><button aria-label="第 1 张">●</button><button aria-label="第 2 张">●</button><button aria-label="第 3 张">●</button></div><button aria-label="下一张">→</button></div></div></section>
 <section class="gallery wrap" id="capabilities">
-<h2>从一次约定，找到共同的经历。</h2>
+<h2>录下对话后，太一怎么整理？</h2>
 <div aria-label="功能切换" class="picker"><button aria-pressed="true" data-slide="0">自动整理</button><button aria-pressed="false" data-slide="1">人物与事件</button><button aria-pressed="false" data-slide="2">历史查询</button><button aria-pressed="false" data-slide="3">生活回顾</button></div>
 <div aria-live="polite"><article class="showcase">
 <div><h3>从一段话，到一段记忆</h3><p>转写完成后，太一把对话中的事件和约定整理成可以搜索的记忆。原音、完整转写和长期记忆分别管理。</p>
@@ -992,12 +1001,12 @@ body.manual13 .zoom12:focus-visible img{outline:3px solid #126582;outline-offset
 <a class="zoom" href="/tutorials/assets/P05-1320.webp">查看高清界面 ↗</a></div>
 <div class="screen"><img alt="示例人物详情" class="hardware" loading="lazy" src="/tutorials/assets/P05-820.webp"/></div>
 </article><article class="showcase" hidden="">
-<div><h3>还有什么要跟进？</h3><p>想查自己答应过什么，可以从个人记忆中的回答追溯到引用。来源已清理时，请根据现有信息判断。</p>
+<div><h3>约在哪儿吃饭？</h3><p>问太一「周六和 Mia 约在哪儿吃饭？」太一会从你的记录里找答案。有引用时，可以打开核对。来源已删除时，可能无法查看原文。</p>
 <small>iPhone 历史模拟器预览 · Build 174 · 测试数据</small>
 <a class="zoom" href="/assets/174/assistant.jpg">放大查看原图 ↗</a></div>
 <div class="screen"><img alt="历史查询的内测界面" class="hardware" loading="lazy" src="/assets/174/assistant.jpg"/></div>
 </article><article class="showcase" hidden="">
-<div><h3>从简报回看一天</h3><p>沿时间线回看记录，结合早晚简报和待办安排接下来的一天。对经历的理解由你作出。三省仍在规划中。</p>
+<div><h3>从简报回看一天</h3><p>晚上看简报，回顾今天聊了什么、还有哪些事没做。第二天早上，再对照待办安排一天。「三省」自我回顾功能仍在规划中。</p>
 <small>iPhone 历史模拟器预览 · Build 174 · 测试数据</small>
 <a class="zoom" href="/assets/174/r1-home-briefing.jpg">放大查看原图 ↗</a></div>
 <div class="screen"><img alt="生活回顾的内测界面" class="hardware" loading="lazy" src="/assets/174/r1-home-briefing.jpg"/></div>
@@ -1008,16 +1017,23 @@ body.manual13 .zoom12:focus-visible img{outline:3px solid #126582;outline-offset
 <div class="pair"><img alt="iPhone 录音测试界面" class="hardware" loading="lazy" src="/assets/174/r1-home-recording.jpg"/><img alt="手表录音预览状态" class="hardware" loading="lazy" src="/assets/174/watch-rec.jpg"/></div>
 <div><h2>抬腕记录。<br/>回到手机，慢慢看。</h2>
 <p>先征得交谈参与者同意，在配对的 Apple Watch 上主动开始录音。手表分段回传，iPhone 可在本机转写。也可以直接用手机录音。</p>
-<p>如果对话里有一件答应过的事，太一可以把它整理成待办。对未解疑问和重要日期，可以到技能空间核对相关服务。要不要做、什么时候做，由你决定。</p>
+<p>比如你说「我来选路线」，太一可以把这件事整理成待办。是否设置提醒、什么时候提醒，由你决定。</p>
 <a href="/compatibility/">查看设备要求 ↗</a>
 <small>Build 174 · iPhone 与 Apple Watch 独立模拟器，双端同步仍需实测。</small></div>
 </section>
-<section class="routes13 wrap"><h2>你的记录，去了哪里？</h2><p>录音由你启动。转写和文字整理可以分别配置，先看这一步会把什么交给谁。</p><table><thead><tr><th>处理方式</th><th>处理位置</th><th>这一步发送的内容</th></tr></thead><tbody>
+<section class="track24 wrap">
+ <small>事项进展　 /　设计预览</small>
+ <h2>和 Leo 的湖边午餐</h2>
+ <p>太一把同一件事的相关记录归在一起。记不清最后约在哪儿？按时间回看就能找到。</p>
+ <div class="lake24" aria-hidden="true"></div><div class="rail24"><strong class="bydate">按时间回看</strong><input type="range" min="0" max="2" step="1" value="0" aria-label="切换日期"/>
+ <button>6 月 3 日</button><button>6 月 12 日</button><button>6 月 15 日</button></div>
+ <div class="phrase" aria-live="polite"></div></section>
+<section class="routes13 wrap"><h2>你的记录，去了哪里？</h2><p>你决定何时开始录音。转写和整理文字可以分开设置，下面列出每一步是否会把录音或文字发给外部服务商。</p><table><thead><tr><th>处理方式</th><th>处理位置</th><th>这一步发送的内容</th></tr></thead><tbody>
 <tr><th scope="row">本地转写</th><td><details class="providers14"><summary>本机语音识别 ＋</summary><p>先在设备上完成转写。若另行开启文字整理，下一步仍可能发送文本。</p></details></td><td>音频在设备上转成文字，无需发送给外部转写服务。</td></tr>
 <tr><th scope="row">授权文本模型</th><td><details class="providers14"><summary>选择的 AI 服务商 ＋</summary><p>例如整理约定时，相关转写文字可能包含姓名和日期。这一步无需交出原音。 也可自定义兼容接口。以下为配置选项，地区、费用及账户权限以服务商为准。</p><a href="https://platform.deepseek.com/" rel="noopener noreferrer" target="_blank">DeepSeek ↗</a><a href="https://platform.openai.com/" rel="noopener noreferrer" target="_blank">OpenAI ↗</a><a href="https://bailian.console.aliyun.com/" rel="noopener noreferrer" target="_blank">Qwen ↗</a><a href="https://www.volcengine.com/product/ark/" rel="noopener noreferrer" target="_blank">Doubao ↗</a><a href="https://platform.moonshot.cn/" rel="noopener noreferrer" target="_blank">Kimi ↗</a><a href="https://open.bigmodel.cn/" rel="noopener noreferrer" target="_blank">GLM ↗</a><a href="https://platform.minimax.cn/" rel="noopener noreferrer" target="_blank">MiniMax ↗</a><a href="https://aistudio.google.com/" rel="noopener noreferrer" target="_blank">Gemini ↗</a><a href="https://console.anthropic.com/" rel="noopener noreferrer" target="_blank">Claude ↗</a><a href="https://openrouter.ai/" rel="noopener noreferrer" target="_blank">OpenRouter ↗</a><a href="https://cloud.siliconflow.cn/" rel="noopener noreferrer" target="_blank">SiliconFlow ↗</a></details></td><td>按授权发送整理所需的文本。可在本地转写之后使用。</td></tr>
 <tr><th scope="row">外部语音识别</th><td><details class="providers14"><summary>选择的语音服务商 ＋</summary><p>服务商会接收待识别的录音片段，包括其中其他人的声音。阿里云可选北京或新加坡，密钥要匹配地域。 也可自定义兼容接口。以下为配置选项，地区、费用及账户权限以服务商为准。</p><a href="https://bailian.console.aliyun.com/" rel="noopener noreferrer" target="_blank">DashScope ↗</a><a href="https://console.volcengine.com/speech/app/" rel="noopener noreferrer" target="_blank">Volcengine ↗</a><a href="https://cloud.siliconflow.cn/" rel="noopener noreferrer" target="_blank">SiliconFlow ↗</a></details></td><td>需要发送音频进行转写。是否继续使用文本模型由你另行选择。</td></tr>
 </tbody></table><p>录音前请先征得参与者同意。外部服务的费用和留存方式因供应商而异。</p><a href="/byok/">查看服务配置与费用 →</a></section>
-<section class="join005 wrap"><h2>太一正在公测。</h2><p>在 iPhone 上接受邀请，开始试用。</p><div class="actions"><a class="take13" href="https://testflight.apple.com/join/6jbeE5AV" rel="noreferrer">加入 TestFlight 公测 ↗</a><a href="/beta/">参与和退出</a><a href="/beta/#versions">版本和资料</a><a href="/changelog/">软件更新 · 44</a><a href="/beta/#updates">官网更新</a></div></section>
+<section class="join005 wrap"><h2>太一正在公测。</h2><p>在 iPhone 上通过 TestFlight 试用太一。可安装的版本以 TestFlight 显示为准。</p><div class="actions"><a class="take13" href="https://testflight.apple.com/join/6jbeE5AV" rel="noreferrer">加入 TestFlight 公测 ↗</a><a href="/beta/">参与和退出</a><a href="/beta/#versions">版本和资料</a><a href="/changelog/">软件更新 · 44</a><a href="/beta/#updates">官网更新</a></div></section>
 <dialog><button aria-label="关闭原图">关闭 ×</button><img alt="放大的产品界面"/></dialog>
 </main>
 <div class="doclinks"><a href="/tutorials/">图文教程</a></div><footer class="site-footer"><div class="container">
@@ -1027,5 +1043,7 @@ body.manual13 .zoom12:focus-visible img{outline:3px solid #126582;outline-offset
 <nav aria-label="品牌与发行"><h2>品牌与发行</h2><ul class="links"><li><a href="/about/">关于太一</a></li><li><a href="/origin/">认识太一</a></li><li><a href="/beta/">公测</a></li><li><a href="/changelog/">软件更新</a><a href="/beta/#updates">官网更新</a></li></ul></nav>
 </div>
 </div><p><a href="/legal/">法律与隐私</a> · <a href="/legal/website.html">官网隐私说明</a></p></footer>
+
+
 </body>
 </html>

@@ -1,0 +1,17 @@
+main :is(p,li,summary,figcaption){overflow-wrap:break-word;text-wrap:pretty}
+main :is(h1,h2,h3){text-wrap:balance}
+main :is(a,summary,button,input,select):focus-visible{outline:3px solid #388abf;outline-offset:3px}
+main :is(summary,button,a){touch-action:manipulation;-webkit-tap-highlight-color:#3185a022}
+main details>summary{cursor:pointer;line-height:1.55;min-height:44px}
+main details[open]>summary{color:#166388}
+main.page13 :is(article.prose13,.line13) p{line-height:1.85}
+html[lang=en] main.page13 :is(article.prose13,.line13) p{line-height:1.72}
+@media(max-width:600px){
+ main.page13 :is(p,li,summary){font-size:clamp(16px,4.2vw,18px)}
+ main.page13 :is(input,select){font-size:16px}
+ main.page13 :is(h1,h2,h3){hyphens:auto;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:no-preference){
+ main.page13 details[open]>p{animation:read24 .21s ease-out}
+ @keyframes read24{from{opacity:.5;transform:translateY(3px)}}
+}
